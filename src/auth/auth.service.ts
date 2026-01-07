@@ -12,6 +12,9 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
+
+
+
   async signIn(loginDto: LoginDto, res: Response) {
     const { email, password } = loginDto;
 
@@ -25,6 +28,11 @@ export class AuthService {
   const accessToken = this.jwtService.sign(payload, { expiresIn: '5m' });
 
 
+if (!user.password) {
+  throw new UnauthorizedException(
+    "Account not activated. Contact admin."
+  );
+}
     // ✅ THIS IS THE MISSING PIECE
     res.cookie('access_token', accessToken, {
       httpOnly: true,

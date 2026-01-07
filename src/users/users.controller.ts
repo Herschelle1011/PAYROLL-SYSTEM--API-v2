@@ -22,6 +22,13 @@ export class UsersController {
     return this.usersService.findAll();
   }
 
+@Get('list')
+getUsersList() {
+  return this.usersService.getUsersList();
+}
+
+
+
   // @Get(':id')
   // findOne(@Param('id') id: string) {
   //   return this.usersService.findOneByNameOrEmail(+id);

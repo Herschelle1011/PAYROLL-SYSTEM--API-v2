@@ -68,6 +68,7 @@ model employees {
   memo                memo[]
   payrollinformation  payrollinformation[]
   personalinformation personalinformation[]
+  users               users?
 }
 
 model familyandcontacts {
@@ -178,14 +179,20 @@ model tblemployee {
   Bday    String? @db.VarChar(50)
 }
 
-model user {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique(map: "email") @db.VarChar(255)
-  name      String?  @db.VarChar(255)
-  password  String   @db.VarChar(255)
-  createdAt DateTime @default(now()) @db.DateTime(0)
+model users {
+  id         Int        @id @default(autoincrement())
+  email      String     @unique(map: "email") @db.VarChar(255)
+  name       String?    @db.VarChar(255)
+  password   String     @db.VarChar(255)
+  role       users_role @default(EMPLOYEE)
+  employeeId Int?       @unique(map: "employeeId")
+  createdAt  DateTime   @default(now()) @db.DateTime(0)
+  employees  employees? @relation(fields: [employeeId], references: [ID], map: "users_employee_fk")
+}
 
-  @@map("users")
+enum users_role {
+  ADMIN
+  EMPLOYEE
 }
 
 enum personalinformation_Sex {
